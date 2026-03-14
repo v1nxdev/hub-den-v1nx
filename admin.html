@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>creator/admin-panel</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="dark">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <main class="dashboard-layout">
+    <aside class="dashboard-sidebar glass">
+      <div class="dashboard-sidebar-top">
+        <a href="index.html" class="logo dashboard-logo">
+          <img class="logo-icon" src="images/dashboard-logo.png" alt="Dashboard-logo">
+          <span class="logo-text">dashboard</span>
+        </a>
+
+        <button id="themeToggleAdmin" class="btn btn-ghost" type="button">
+          Сменить стиль
+        </button>
+      </div>
+
+      <nav class="dashboard-menu">
+        <a href="#overview" class="dashboard-menu-link active">Обзор</a>
+        <a href="#usersSection" class="dashboard-menu-link">Пользователи</a>
+        <a href="#logsSection" class="dashboard-menu-link">Логи</a>
+      </nav>
+
+      <div class="dashboard-sidebar-bottom">
+        <a href="index.html" class="btn btn-secondary full-width">Назад на сайт</a>
+        <button id="logoutBtn" class="btn btn-primary full-width" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <section class="dashboard-main">
+      <div class="container dashboard-main-inner">
+        <section class="dashboard-hero" id="overview">
+          <div class="dashboard-hero-card glass">
+            <div class="dashboard-hero-left">
+              <p class="kicker">ADMIN PANEL</p>
+              <h1 class="dashboard-title">Панель создателя канала</h1>
+              <p class="dashboard-subtitle" id="adminStatus">Проверка доступа...</p>
+            </div>
+
+            <div class="dashboard-hero-right">
+              <div class="dashboard-mini-card">
+                <span class="dashboard-mini-label">Роль доступа</span>
+                <strong>Creator/moderator</strong>
+              </div>
+              <div class="dashboard-mini-card">
+                <span class="dashboard-mini-label">Режим</span>
+                <strong>Управление</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="accessDenied" class="dashboard-warning glass hidden">
+          <h3>Доступ запрещён</h3>
+          <p>Эта панель доступна только пользователю с ролью «Создатель канала».</p>
+        </div>
+
+        <div id="dashboardContent" class="hidden">
+          <section class="dashboard-stats-grid">
+            <article class="dashboard-stat-card glass">
+              <div class="dashboard-stat-top">
+                <span class="dashboard-stat-badge">USERS</span>
+                <h3>Всего пользователей</h3>
+              </div>
+              <p id="statUsers" class="dashboard-stat-number">0</p>
+            </article>
+
+            <article class="dashboard-stat-card glass">
+              <div class="dashboard-stat-top">
+                <span class="dashboard-stat-badge">LOGINS</span>
+                <h3>Всего логинов</h3>
+              </div>
+              <p id="statLogins" class="dashboard-stat-number">0</p>
+            </article>
+
+            <article class="dashboard-stat-card glass">
+              <div class="dashboard-stat-top">
+                <span class="dashboard-stat-badge">MODS</span>
+                <h3>Модераторов</h3>
+              </div>
+              <p id="statMods" class="dashboard-stat-number">0</p>
+            </article>
+          </section>
+
+          <section class="section" id="usersSection">
+            <div class="section-head">
+              <div>
+                <p class="kicker">USERS</p>
+                <h2 class="section-title">Пользователи сайта</h2>
+              </div>
+              <p class="section-subtitle">Изменение ролей пользователей</p>
+            </div>
+
+            <div id="usersList" class="admin-users-list"></div>
+            <div id="usersMessage" class="settings-message"></div>
+          </section>
+
+          <section class="section" id="logsSection">
+            <div class="section-head">
+              <div>
+                <p class="kicker">LOGIN LOGS</p>
+                <h2 class="section-title">История входов</h2>
+              </div>
+              <p class="section-subtitle">Последние 25 входов</p>
+            </div>
+
+            <div class="dashboard-table-wrap glass">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Время</th>
+                    <th>Устройство</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

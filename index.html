@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>den-hub-made-by-v1nx</title>
+  <meta name="description" content="Стримы, маркет, профиль, вход и dashboard для сообщества Дена." />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="dark">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+  <div class="mouse-glow" id="mouseGlow"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <img class="logo-icon" src="images/logo.jpg" alt="">
+        <span class="logo-text">ХАБ СТРИМОВ</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#home" class="nav-link active">Главная</a>
+        <a href="#streams" class="nav-link">Стримы</a>
+        <a href="#player" class="nav-link">Плеер</a>
+        <a href="#market" class="nav-link">Маркет</a>
+        <a href="#team" class="nav-link">Команда</a>
+        <a href="#schedule" class="nav-link">График</a>
+        <a href="#profile" class="nav-link">Профиль</a>
+        <a href="#login" class="nav-link">Вход</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-ghost" type="button">Сменить стиль</button>
+        <button id="openAuthTop" class="btn btn-primary" type="button">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="kicker">STREAM PLATFORM</p>
+          <h1 class="rgb-title">ХАБ СТРИМОВ ДЕНА</h1>
+          <p class="hero-text">
+            Все стримы, маркет, команда, аккаунт и удобный доступ к проекту в одном месте.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#streams" class="btn btn-primary">Открыть стримы</a>
+            <a href="#market" class="btn btn-secondary">Открыть маркет</a>
+          </div>
+
+          <div class="live-pill">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="liveStatusText" class="stream-offline-text">СТРИМ СЕЙЧАС ОФФЛАЙН</span>
+          </div>
+
+          <p id="liveSubText" class="live-subtext">Стрим обычно начинается в 13:00 (МСК)</p>
+
+          <div class="countdown-box glass">
+            <p class="countdown-label">До следующего стрима:</p>
+            <div class="countdown-timer">
+              <div class="time-box">
+                <span id="days">00</span>
+                <small>дней</small>
+              </div>
+              <div class="time-box">
+                <span id="hours">00</span>
+                <small>часов</small>
+              </div>
+              <div class="time-box">
+                <span id="minutes">00</span>
+                <small>минут</small>
+              </div>
+              <div class="time-box">
+                <span id="seconds">00</span>
+                <small>секунд</small>
+              </div>
+            </div>
+            <p class="next-stream-text" id="nextStreamText">Следующий стрим: загрузка...</p>
+          </div>
+        </div>
+
+        <div class="hero-panel glass reveal delay-1">
+          <div class="panel-header">
+            <h3>Быстрый доступ</h3>
+            <span class="mini-badge">panel</span>
+          </div>
+
+          <div class="quick-links">
+            <a class="quick-link glow-hover" href="https://www.youtube.com/@den4ik_den44ik/live" target="_blank" rel="noopener noreferrer">
+              🔴 Смотреть стрим
+            </a>
+            <a class="quick-link glow-hover" href="https://t.me/den4ik_den44ik_official" target="_blank" rel="noopener noreferrer">
+              💬 Telegram
+            </a>
+            <a class="quick-link glow-hover" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+              💰 DonationAlerts
+            </a>
+            <a class="quick-link glow-hover" href="#profile">
+              👤 Профиль
+            </a>
+            <a class="quick-link glow-hover" href="#schedule">
+              📅 График
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="streams">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">STREAMS</p>
+            <h2 class="section-title">Все стримы и эфиры</h2>
+          </div>
+          <p class="section-subtitle">
+            Поиск, сортировка и быстрый переход к прямому эфиру или архиву.
+          </p>
+        </div>
+
+        <div class="streams-topbar reveal delay-1">
+          <div class="streams-search-wrap">
+            <input
+              id="searchInput"
+              class="search-input search-input-yt"
+              type="text"
+              placeholder="Поиск по стримам...."
+            />
+          </div>
+
+          <div class="streams-actions">
+            <button id="sortBtn" class="btn btn-secondary" type="button">Сначала новые</button>
+          </div>
+        </div>
+
+        <div id="liveNowBox" class="live-now-box glass hidden reveal">
+          <div class="live-now-left">
+            <span id="liveNowBadge" class="live-now-badge">LIVE NOW</span>
+            <h3 id="liveNowTitle">Сейчас идёт стрим</h3>
+            <p id="liveNowDesc">Прямой эфир уже запущен — можно смотреть прямо сейчас.</p>
+            <div id="liveViewerCount" class="live-viewers hidden">👀 0 зрителей</div>
+          </div>
+
+          <div class="live-now-right">
+            <a
+              id="liveNowBtn"
+              class="btn btn-primary"
+              href="https://www.youtube.com/@den4ik_den44ik/live"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Смотреть стрим 🔴
+            </a>
+          </div>
+        </div>
+
+        <div id="startingSoonBox" class="starting-soon-box glass hidden reveal">
+          <div class="starting-soon-left">
+            <span class="starting-soon-badge">UPCOMING</span>
+            <h3 id="startingSoonTitle">Скоро начнётся стрим</h3>
+            <p id="startingSoonDesc">Следующий эфир уже запланирован на YouTube.</p>
+          </div>
+
+          <div class="starting-soon-right">
+            <a
+              id="startingSoonBtn"
+              class="btn btn-secondary"
+              href="https://www.youtube.com/@den4ik_den44ik/live"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Открыть анонс
+            </a>
+          </div>
+        </div>
+
+        <div class="streams-section-head reveal">
+          <h3 class="streams-mini-title">Все стримы</h3>
+          <p class="streams-mini-subtitle">Будущие эфиры и архив канала из YouTube.</p>
+        </div>
+
+        <div id="streamsSkeleton" class="streams-skeleton">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <div class="streams-grid streams-grid-better" id="streamsContainer"></div>
+      </div>
+    </section>
+
+    <section class="section" id="player">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">PLAYER</p>
+            <h2 class="section-title">Встроенный плеер</h2>
+          </div>
+          <p class="section-subtitle">
+            Смотреть эфир прямо на сайте или перейти на YouTube.
+          </p>
+        </div>
+
+        <div class="player-wrap glass reveal delay-1">
+          <div class="player-badge">LIVE PLAYER</div>
+          <div class="youtube-frame-box">
+            <iframe
+              id="liveFrame"
+              src="https://www.youtube.com/embed/live_stream?channel=UC6rE94fMdAYWsNFAz5cUp1g"
+              title="YouTube live stream player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="player-note">
+            Если YouTube не показывает эфир внутри сайта, используй кнопку прямого перехода на стрим.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="market">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">MARKET</p>
+            <h2 class="section-title">Маркет и активности</h2>
+          </div>
+          <p class="section-subtitle">
+            Каждая позиция кликабельна и ведёт на DonationAlerts.
+          </p>
+        </div>
+
+        <h3 class="market-category">👾 Дуэли</h3>
+        <div class="market-grid">
+          <a class="market-card market-link glass reveal" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">FREE</span>
+              <h4>Дуэль в КБ</h4>
+            </div>
+            <p class="market-desc">Лайк + подписка</p>
+            <div class="market-price">0 ₽</div>
+            <span class="market-small">Без очереди: 50 ₽</span>
+          </a>
+
+          <a class="market-card market-link glass reveal delay-1" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">FREE</span>
+              <h4>Дуэль в ЗБ</h4>
+            </div>
+            <p class="market-desc">Лайк + подписка</p>
+            <div class="market-price">0 ₽</div>
+            <span class="market-small">Без очереди: 50 ₽</span>
+          </a>
+
+          <a class="market-card market-link glass reveal delay-2" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">SO2</span>
+              <h4>Дуэль в КБ 2x2</h4>
+            </div>
+            <p class="market-desc">Укажи услугу в донате</p>
+            <div class="market-price">50 ₽ / 125G</div>
+            <span class="market-small">Нажми, чтобы открыть DonationAlerts</span>
+          </a>
+
+          <a class="market-card market-link glass reveal delay-2" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">SO2</span>
+              <h4>Дуэль в ЗБ 2x2</h4>
+            </div>
+            <p class="market-desc">Укажи услугу в донате</p>
+            <div class="market-price">50 ₽ / 125G</div>
+            <span class="market-small">Нажми, чтобы открыть DonationAlerts</span>
+          </a>
+        </div>
+
+        <h3 class="market-category">🤯 Интересное</h3>
+        <div class="market-grid">
+          <a class="market-card market-link glass reveal" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">VIP</span>
+              <h4>Модератор</h4>
+            </div>
+            <p class="market-desc">Укажи услугу в донате</p>
+            <div class="market-price">500 ₽ / 1500G</div>
+          </a>
+
+          <a class="market-card market-link glass reveal delay-1" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">SO2</span>
+              <h4>Оценка ролика</h4>
+            </div>
+            <p class="market-desc">Укажи услугу в донате</p>
+            <div class="market-price">50 ₽ / 125G</div>
+          </a>
+
+          <a class="market-card market-link glass reveal delay-2" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">ADD</span>
+              <h4>Добавление в друзья</h4>
+            </div>
+            <p class="market-desc">Укажи услугу в донате</p>
+            <div class="market-price">100 ₽</div>
+          </a>
+
+          <a class="market-card market-link glass reveal delay-2" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">CLAN</span>
+              <h4>Добавление в клан</h4>
+            </div>
+            <p class="market-desc">Укажи услугу в донате</p>
+            <div class="market-price">250 ₽</div>
+          </a>
+        </div>
+
+        <h3 class="market-category">🔥 Челленджи</h3>
+        <div class="market-grid market-grid-3">
+          <a class="market-card market-link glass reveal" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">CHALLENGE</span>
+              <h4>Сожрать сырое яйцо</h4>
+            </div>
+            <p class="market-desc">Жёсткий челлендж на стриме</p>
+            <div class="market-price">1500 ₽</div>
+          </a>
+
+          <a class="market-card market-link glass reveal delay-1" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">CHALLENGE</span>
+              <h4>Порвать майку</h4>
+            </div>
+            <p class="market-desc">Укажи услугу в донате</p>
+            <div class="market-price">5000 ₽</div>
+          </a>
+
+          <a class="market-card market-link glass reveal delay-2" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">
+            <div class="market-top">
+              <span class="market-badge">HARDCORE</span>
+              <h4>Сломать клаву без шансов</h4>
+            </div>
+            <p class="market-desc">Самая жёсткая активность</p>
+            <div class="market-price">25000 ₽</div>
+          </a>
+        </div>
+
+        <div class="market-links">
+          <a class="btn btn-primary" href="https://www.donationalerts.com/r/Den_official" target="_blank" rel="noopener noreferrer">💰 DonationAlerts</a>
+          <a class="btn btn-secondary" href="https://t.me/den4ik_den44ik_official" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="btn btn-secondary" href="https://vk.com/id780140962" target="_blank" rel="noopener noreferrer">VK</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">TEAM</p>
+            <h2 class="section-title">Команда проекта</h2>
+          </div>
+          <p class="section-subtitle">
+            Люди, которые развивают канал и сайт.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card glass reveal">
+            <img class="avatar avatar-primary" src="images/logo.jpg" alt="Den">
+            <h3>Den</h3>
+            <p class="role role-main">Создатель канала</p>
+            <p class="team-text">Владелец канала, лицо проекта и основной стример.</p>
+          </article>
+
+          <article class="team-card glass reveal delay-1">
+            <img class="avatar avatar-accent" src="images/logo2.jpg" alt="v1nx">
+            <h3>v1nx</h3>
+            <p class="role role-accent">Модератор + креатор</p>
+            <p class="team-text">Помощь со стримами, активом, идеями, сайтом, логикой и развитием проекта.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">SCHEDULE</p>
+            <h2 class="section-title">График стримов</h2>
+          </div>
+          <p class="section-subtitle">Основное время стримов — 13:00 по МСК.</p>
+        </div>
+
+        <div class="table-wrap glass reveal delay-1">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>День</th>
+                <th>Время</th>
+                <th>Формат</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Понедельник</td><td>13:00 (МСК)</td><td>Стрим</td><td><span class="badge badge-green">По графику</span></td></tr>
+              <tr><td>Вторник</td><td>13:00 (МСК)</td><td>Стрим</td><td><span class="badge badge-green">По графику</span></td></tr>
+              <tr><td>Среда</td><td>13:00 (МСК)</td><td>Стрим</td><td><span class="badge badge-green">По графику</span></td></tr>
+              <tr><td>Четверг</td><td>13:00 (МСК)</td><td>Стрим</td><td><span class="badge badge-green">По графику</span></td></tr>
+              <tr><td>Пятница</td><td>13:00 (МСК)</td><td>Главный стрим</td><td><span class="badge badge-pink">Главный</span></td></tr>
+              <tr><td>Суббота</td><td>—</td><td>Редко / выходной</td><td><span class="badge badge-blue">Редко</span></td></tr>
+              <tr><td>Воскресенье</td><td>—</td><td>Редко / выходной</td><td><span class="badge badge-blue">Редко</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="schedule-note">Возможны изменения, следите в Telegram.</p>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">PROFILE</p>
+            <h2 class="section-title">Мой аккаунт</h2>
+          </div>
+          <p class="section-subtitle">Имя, email, аватар, роль и настройки аккаунта.</p>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-card glass reveal">
+            <div class="profile-top">
+              <img id="profileAvatar" class="profile-avatar" src="images/profile.png" alt="Аватар профиля" />
+              <div class="profile-main-info">
+                <h3 id="profileDisplayName">Гость</h3>
+                <p id="profileRoleText" class="profile-role">Пользователь сайта</p>
+                <p id="profileStatusText" class="profile-muted">Вход не выполнен</p>
+                <p id="profileEmailText" class="profile-muted">Email: —</p>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <label class="file-btn">
+                Загрузить фото
+                <input type="file" id="avatarInput" accept="image/*" />
+              </label>
+
+              <button class="btn btn-ghost" id="resetAvatarBtn" type="button">
+                Сбросить фото
+              </button>
+
+              <a href="admin.html" id="adminDashboardLink" class="btn btn-primary hidden">
+                Creator Dashboard
+              </a>
+            </div>
+          </div>
+
+          <div class="profile-card glass reveal delay-1">
+            <h3 class="profile-card-title">Изменить имя</h3>
+            <form id="profileForm" class="settings-form">
+              <label>
+                <span>Новое имя</span>
+                <input type="text" id="profileNameInput" placeholder="Введите имя" />
+              </label>
+              <button class="btn btn-primary" type="submit">Сохранить</button>
+            </form>
+            <div id="profileMessage" class="settings-message"></div>
+          </div>
+
+          <div class="profile-card glass reveal delay-2">
+            <h3 class="profile-card-title">Сброс пароля</h3>
+            <form id="resetPasswordForm" class="settings-form">
+              <label>
+                <span>Email аккаунта</span>
+                <input type="email" id="resetEmailInput" placeholder="Введите email" />
+              </label>
+              <button class="btn btn-secondary" type="submit">Отправить письмо</button>
+            </form>
+            <div id="resetMessage" class="settings-message"></div>
+          </div>
+        </div>
+
+        <div id="alreadyLoggedBox" class="already-logged-box hidden">
+          <p>Вы уже вошли в аккаунт. Хотите выйти?</p>
+          <button id="alreadyLogoutBtn" class="btn btn-secondary" type="button">Выйти</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="login">
+      <div class="container">
+        <div class="login-panel glass reveal">
+          <div>
+            <p class="kicker">ACCOUNT</p>
+            <h2 class="section-title">Вход и регистрация</h2>
+            <p class="section-subtitle">Вход, регистрация и восстановление пароля через Firebase.</p>
+          </div>
+
+          <div class="login-actions">
+            <div id="authInfo" class="auth-info">Не выполнен вход</div>
+            <button id="openAuthBottom" class="btn btn-primary" type="button">Открыть</button>
+            <button id="logoutBtn" class="btn btn-ghost" type="button" style="display:none;">Logout</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="backToTop" type="button">↑</button>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Den Stream Hub</p>
+      <p>Made by v1nx for stream project</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="modal-card glass">
+      <button class="modal-close" id="closeAuthBtn" type="button">×</button>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" type="button">Вход</button>
+        <button class="auth-tab" id="tabRegister" type="button">Регистрация</button>
+      </div>
+
+      <div id="loginView">
+        <p class="kicker">LOGIN</p>
+        <h2 class="modal-title">Вход</h2>
+        <p class="modal-text">Вход по email и паролю</p>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>Email</span>
+            <input type="email" id="loginEmail" placeholder="Введите email" required />
+          </label>
+
+          <label class="password-wrap">
+            <span>Пароль</span>
+            <div class="password-box">
+              <input type="password" id="loginPassword" placeholder="Введите пароль" required />
+              <button type="button" id="toggleLoginPassword" class="toggle-password">👁</button>
+            </div>
+          </label>
+
+          <button type="submit" class="btn btn-primary full-width">Войти</button>
+          <button type="button" id="forgotPasswordBtn" class="btn btn-secondary full-width">Забыли пароль?</button>
+        </form>
+      </div>
+
+      <div id="registerView" class="hidden">
+        <p class="kicker">REGISTER</p>
+        <h2 class="modal-title">Регистрация</h2>
+        <p class="modal-text">Создание аккаунта по email</p>
+
+        <form id="registerForm" class="login-form">
+          <label>
+            <span>Имя</span>
+            <input type="text" id="registerName" placeholder="Введите имя" required />
+          </label>
+
+          <label>
+            <span>Email</span>
+            <input type="email" id="registerEmail" placeholder="Введите email" required />
+          </label>
+
+          <label class="password-wrap">
+            <span>Пароль</span>
+            <div class="password-box">
+              <input type="password" id="registerPassword" placeholder="Введите пароль" required />
+              <button type="button" id="toggleRegisterPassword" class="toggle-password">👁</button>
+            </div>
+          </label>
+
+          <button type="submit" class="btn btn-primary full-width">Зарегистрироваться</button>
+        </form>
+      </div>
+
+      <div id="authMessage" class="login-message"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
